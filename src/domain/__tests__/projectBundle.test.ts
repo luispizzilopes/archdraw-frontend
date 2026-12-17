@@ -15,6 +15,7 @@ describe('parseBundle', () => {
     expect(parseBundle(JSON.stringify(base)).project.name).toBe('P');
     expect(() => parseBundle(JSON.stringify({ ...base, project: {} }))).toThrow('Projeto inválido');
     expect(() => parseBundle(JSON.stringify({ ...base, diagrams: [{ id: 'd', name: 'D' }] }))).toThrow('Diagrama inválido');
+    expect(() => parseBundle(JSON.stringify({ ...base, diagrams: [null] }))).toThrow('Diagrama inválido');
   });
 });
 
