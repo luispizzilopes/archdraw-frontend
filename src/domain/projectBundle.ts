@@ -60,7 +60,7 @@ export function parseBundle(text: string): ProjectBundle {
   if (!b.project?.id || !b.project.name) throw new UserFacingError('Projeto inválido no arquivo.');
   if (!Array.isArray(b.diagrams) || !Array.isArray(b.documents)) throw new UserFacingError('Diagramas ou documentos ausentes.');
   for (const d of b.diagrams) {
-    if (!d.id || !Array.isArray(d.nodes) || !Array.isArray(d.edges)) throw new UserFacingError(`Diagrama inválido: ${d?.name ?? '?'}.`);
+    if (!d?.id || !Array.isArray(d.nodes) || !Array.isArray(d.edges)) throw new UserFacingError(`Diagrama inválido: ${d?.name ?? '?'}.`);
   }
   return b as ProjectBundle;
 }
