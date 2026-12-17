@@ -53,7 +53,14 @@ export function useDocument(scope: DocumentScope, ownerId: string, delay = 600) 
       .catch(() => alive && (setContentState(''), setStatus('error')));
     return () => {
       alive = false;
-      void flush();
+      if (timer.current) clearTimeout(timer.current);
+      const value = pending.current;
+      if (value === null) return;
+      // ids.current já aponta para o novo documento e o efeito seguinte zera
+      // pending/revision, então o texto pendente é salvo aqui, no documento antigo.
+      pending.current = null;
+      const base = revision.current;
+      inflight.current = inflight.current.then(() => documentationService.save(scope, ownerId, value, base).then(() => undefined, () => undefined));
     };
   }, [scope, ownerId, flush]);
 
