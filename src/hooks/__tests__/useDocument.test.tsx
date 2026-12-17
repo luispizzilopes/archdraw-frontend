@@ -84,6 +84,16 @@ describe('useDocument', () => {
     expect(result.current.status).toBe('saved');
   });
 
+  it('ao trocar de documento, salva o texto pendente no documento antigo', async () => {
+    const hook = renderHook(({ id }) => useDocument('diagram', id), { initialProps: { id: 'd1' } });
+    await wait(0);
+    act(() => hook.result.current.setContent('pendente'));
+    hook.rerender({ id: 'd2' });
+    await wait(700);
+    expect(svc.save).toHaveBeenCalledTimes(1);
+    expect(svc.save).toHaveBeenCalledWith('diagram', 'd1', 'pendente', 3);
+  });
+
   it('avisa ao sair com texto ainda não salvo', async () => {
     const { result } = await setup();
     act(() => result.current.setContent('pendente'));
