@@ -335,7 +335,16 @@ export const useEditorStore = create<EditorState>((set, get) => {
       get().commit();
       set((s) => ({
         edges: s.edges.map((e) =>
-          e.id === id ? { ...e, source: e.target, target: e.source, sourceHandle: e.targetHandle, targetHandle: e.sourceHandle } : e,
+          e.id === id
+            ? {
+                ...e,
+                source: e.target,
+                target: e.source,
+                sourceHandle: e.targetHandle,
+                targetHandle: e.sourceHandle,
+                data: e.data && { ...e.data, waypoints: e.data.waypoints && [...e.data.waypoints].reverse() },
+              }
+            : e,
         ),
       }));
       bump();
